@@ -1,0 +1,126 @@
+/* ==========================================
+   Rafiya Birthday Surprise - Keyframes
+   ========================================== */
+@keyframes twinkle {
+  0% { opacity: 0.25; transform: scale(0.7); }
+  100% { opacity: 0.95; transform: scale(1.2); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  50% { transform: translateY(-52vh) translateX(var(--drift, 30px)) rotate(15deg); opacity: 0.75; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-108vh) translateX(calc(var(--drift, 30px) * -1)) rotate(-12deg); opacity: 0; }
+}
+
+@keyframes stageEnter {
+  0% { opacity: 0; transform: translateY(18px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardFloatIn {
+  0% { opacity: 0; transform: translateY(28px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes badgeBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.18); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.12); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes readyPulse {
+  0%, 100% { box-shadow: 0 14px 32px rgba(178, 120, 190, 0.30), 0 0 0 4px rgba(255, 255, 255, 0.65) inset; }
+  50% { box-shadow: 0 14px 40px rgba(217, 139, 179, 0.50), 0 0 0 4px rgba(255, 255, 255, 0.85) inset, 0 0 28px rgba(232, 207, 165, 0.6); }
+}
+
+@keyframes heartPop {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+  100% { opacity: 0; transform: translate(var(--hx, 30px), var(--hy, -50px)) scale(1.4); }
+}
+
+@keyframes balloonFloat {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(var(--sway, 3deg)); }
+  50% { transform: translateY(-26px) translateX(var(--drift, 16px)) rotate(calc(var(--sway, 3deg) * -1)); }
+}
+
+@keyframes stringSway {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(8deg); }
+}
+
+@keyframes letterPop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-14deg); }
+  70% { transform: scale(1.15) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes msgFadeIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes celebrationPop {
+  0% { opacity: 0; transform: scale(0.75) translateY(18px); }
+  65% { transform: scale(1.04) translateY(-3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes popBurst {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx, 40px), var(--ty, -40px)) scale(0.2); }
+}
+
+@keyframes flyUp {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+  35% { opacity: 1; transform: translate(-50%, -120%) scale(1.35); }
+  100% { opacity: 0; transform: translate(-50%, -260%) scale(0.9); }
+}
+
+@keyframes confettiFall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  8% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift, 60px), 105vh) rotate(720deg); }
+}
+
+@keyframes flameFlicker {
+  0% { transform: scale(0.94, 1.04) rotate(-3deg); }
+  100% { transform: scale(1.06, 0.94) rotate(3deg); }
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0.7; transform: translateY(0) scale(0.6); }
+  100% { opacity: 0; transform: translateY(-34px) translateX(10px) scale(2); }
+}
+
+@keyframes revealSlide {
+  0% { opacity: 0; transform: translateX(30px) scale(0.92); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes pieceFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes glowPulse {
+  0% { opacity: 0.6; transform: translate(-50%, -55%) scale(0.92); }
+  100% { opacity: 1; transform: translate(-50%, -55%) scale(1.08); }
+}
+
+@keyframes letterAppear {
+  0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}

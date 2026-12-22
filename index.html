@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Happy Birthday Rafiya</title>
+  <meta name="description" content="A birthday surprise for Rafiya.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div class="ambient ambient-stars" id="ambient-stars" aria-hidden="true"></div>
+  <div class="ambient ambient-hearts" id="ambient-hearts" aria-hidden="true"></div>
+  <div class="ambient ambient-sparkles" id="ambient-sparkles" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="assets/audio/birthday-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="app" class="app">
+    <!-- Stage 1: Birthdate gate -->
+    <section class="stage stage-gate active" id="stage-1" data-stage="1" aria-labelledby="gate-title">
+      <div class="stage-inner gate-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A little surprise</span><span class="eyebrow-line"></span></p>
+        <div class="gate-icon" aria-hidden="true">&#127874;</div>
+        <h1 class="gate-title" id="gate-title">Enter the birthdate</h1>
+        <p class="stage-sub gate-sub">Unlock the surprise made just for Rafiya.</p>
+        <form class="gate-form" id="gate-form" novalidate>
+          <label class="gate-label" for="birthdate-input">Birthdate</label>
+          <input class="gate-input" id="birthdate-input" type="text" inputmode="numeric" autocomplete="off" placeholder="DD-MM-YYYY" maxlength="10" aria-describedby="gate-hint gate-error">
+          <p class="gate-hint" id="gate-hint">Hint: 01-01-2000</p>
+          <p class="gate-error" id="gate-error" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn-primary" id="gate-btn">
+            <span class="btn-text">Open Surprise &#10024;</span>
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Stage 2: Dark room with lights switch -->
+    <section class="stage stage-lights" id="stage-2" data-stage="2" aria-labelledby="lights-title" aria-hidden="true" hidden>
+      <div class="lights-room" id="lights-room" aria-hidden="true">
+        <div class="light-blips" id="light-blips"></div>
+      </div>
+      <div class="stage-inner lights-inner">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span class="eyebrow-text">It's a little dark...</span><span class="eyebrow-line"></span></p>
+        <h2 class="section-title lights-title" id="lights-title">Turn on the lights</h2>
+        <p class="stage-sub lights-sub" id="lights-sub">Flip the switch to light up Rafiya's surprise.</p>
+        <button type="button" class="light-switch" id="light-switch" aria-pressed="false" aria-label="Turn on the lights">
+          <span class="switch-plate">
+            <span class="switch-toggle"></span>
+          </span>
+          <span class="switch-label" id="switch-label">OFF</span>
+        </button>
+        <p class="lights-status" id="lights-status" aria-live="polite"></p>
+        <div class="stage-nav">
+          <button type="button" class="btn-primary surprise-nav-btn hidden" id="lights-next-btn" data-next="3">
+            <span class="btn-text">Next Surprise &#10024;</span>
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Cake -->
+    <section class="stage stage-cake" id="stage-3" data-stage="3" aria-labelledby="cake-title" aria-hidden="true" hidden>
+      <div class="stage-inner cake-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Make a sweet wish</span><span class="eyebrow-line"></span></p>
+        <h2 class="section-title" id="cake-title"><span class="script-word">A cake</span> for you</h2>
+        <p class="cake-instruction" id="cake-instruction">Tap the button to blow out the candles! &#128168;</p>
+        <div class="cake-layout" id="cake-layout">
+          <div class="cake-scene" id="cake-scene">
+            <div class="cake-glow" aria-hidden="true"></div>
+            <div class="cake real-cake" id="cake" aria-label="Birthday cake" role="img">
+              <img id="real-cake-img" class="real-cake-img" src="assets/images/full%20cake.png" alt="A beautiful birthday cake">
+              <div class="cake-candles" id="cake-candles" aria-hidden="true">
+                <span class="candle"><span class="candle-flame"><span class="flame-core"></span></span><span class="candle-stick"></span><span class="candle-smoke"></span></span>
+                <span class="candle"><span class="candle-flame"><span class="flame-core"></span></span><span class="candle-stick"></span><span class="candle-smoke"></span></span>
+                <span class="candle"><span class="candle-flame"><span class="flame-core"></span></span><span class="candle-stick"></span><span class="candle-smoke"></span></span>
+                <span class="candle"><span class="candle-flame"><span class="flame-core"></span></span><span class="candle-stick"></span><span class="candle-smoke"></span></span>
+                <span class="candle"><span class="candle-flame"><span class="flame-core"></span></span><span class="candle-stick"></span><span class="candle-smoke"></span></span>
+              </div>
+            </div>
+            <div class="cut-guide" id="cut-guide" aria-hidden="true">
+              <div class="cut-guide-line-wrap">
+                <svg viewBox="0 0 300 300" preserveAspectRatio="none">
+                  <path class="cut-guide-glow" d="M 150 30 L 150 275"></path>
+                  <path class="cut-guide-line" d="M 150 30 L 150 275"></path>
+                </svg>
+              </div>
+              <p class="cut-guide-text" id="cut-guide-text">Swipe down to cut the cake &#8595;</p>
+            </div>
+            <div class="swipe-trail" id="swipe-trail" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="swipe-trail-path" class="swipe-trail-path" d=""></path></svg>
+            </div>
+          </div>
+        </div>
+
+        <button class="action-btn" id="blow-btn" type="button"><span class="action-btn-icon">&#128168;</span> Blow the Candles</button>
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+        <div class="stage-nav">
+          <button type="button" class="btn-primary surprise-nav-btn hidden" id="cake-next-btn" data-next="4">
+            <span class="btn-text">Next Surprise &#10024;</span>
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 4: Piece of cake -->
+    <section class="stage stage-piece" id="stage-4" data-stage="4" aria-labelledby="piece-title" aria-hidden="true" hidden>
+      <div class="stage-inner piece-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A sweet slice</span><span class="eyebrow-line"></span></p>
+        <h2 class="section-title" id="piece-title"><span class="script-word">This piece</span> is for you</h2>
+        <p class="stage-sub">A little slice of happiness, just for Rafiya.</p>
+        <div class="piece-card">
+          <div class="piece-glow" aria-hidden="true"></div>
+          <img src="assets/images/piece%20cake.png" alt="A slice of birthday cake" class="piece-img" id="piece-img">
+        </div>
+        <p class="piece-caption">May your year be as sweet as this cake. &#127856;</p>
+        <div class="stage-nav">
+          <button type="button" class="btn-primary surprise-nav-btn" id="piece-next-btn" data-next="5">
+            <span class="btn-text">Next Surprise &#10024;</span>
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 5: Photo + Happy Birthday -->
+    <section class="stage stage-photo" id="stage-5" data-stage="5" aria-labelledby="photo-title" aria-hidden="true" hidden>
+      <div class="stage-inner photo-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A special moment</span><span class="eyebrow-line"></span></p>
+        <h2 class="photo-title" id="photo-title">
+          <span class="photo-title-script">Happy Birthday</span>
+          <span class="photo-title-name">Rafiya</span>
+        </h2>
+        <div class="photo-frame">
+          <div class="photo-frame-inner">
+            <img src="assets/images/rafiya-photo-placeholder.svg" alt="A special photo for Rafiya" class="photo-img" id="photo-img">
+          </div>
+          <p class="photo-caption">My favorite little sister, today and always. &#128150;</p>
+        </div>
+        <div class="stage-nav">
+          <button type="button" class="btn-primary surprise-nav-btn" id="photo-next-btn" data-next="6">
+            <span class="btn-text">One Last Surprise &#10024;</span>
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 6: Handwritten letter -->
+    <section class="stage stage-letter" id="stage-6" data-stage="6" aria-labelledby="letter-title" aria-hidden="true" hidden>
+      <div class="stage-inner letter-stage-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">From your elder brother</span><span class="eyebrow-line"></span></p>
+        <h2 class="section-title" id="letter-title"><span class="script-word">A handwritten</span> letter</h2>
+        <p class="stage-sub">A few words from my heart to yours.</p>
+
+        <div class="letter-wrap show" id="letter-wrap" aria-live="polite">
+          <div class="letter-card" id="letter-card">
+            <div class="letter-paper-decor" aria-hidden="true"></div>
+            <div class="letter-top-glow" aria-hidden="true">&#10084;</div>
+            <p class="letter-heading" id="letter-heading">My Dear Little Sister Rafiya, &#10084;&#65039;</p>
+            <div class="letter-body" id="letter-body">
+              <p class="letter-para">Happy Birthday!</p>
+              <p class="letter-para">I may not always say it, but I feel lucky to have you as my younger sister. You bring happiness, laughter and a little bit of mischief into our family.</p>
+              <p class="letter-para">We may tease each other, argue over silly things and sometimes annoy each other, but no matter what, you will always have a special place in my heart.</p>
+              <p class="letter-para">Always keep smiling, believe in yourself and never stop chasing your dreams. I hope you achieve everything you wish for and become the amazing person you are meant to be.</p>
+              <p class="letter-para">May Allah bless you with good health, happiness, success and endless blessings. May He protect you, guide you and fulfil all your beautiful duas.</p>
+              <p class="letter-para">Remember, your elder brother will always be there to support you, encourage you and annoy you whenever necessary!</p>
+              <p class="letter-para">Stay happy, stay blessed and keep shining, my little sister.</p>
+            </div>
+            <p class="letter-signoff">With lots of love and duas,</p>
+            <p class="letter-signature">Your Brother &#10084;&#65039;</p>
+            <p class="letter-final-heart" aria-hidden="true">&#10084;</p>
+          </div>
+        </div>
+      </div>
+      <div class="petal-layer" id="letter-petal-layer" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript-warning">This surprise needs JavaScript to come alive. Please enable JavaScript and refresh the page.</div>
+  </noscript>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
