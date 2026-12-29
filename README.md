@@ -28,9 +28,9 @@ sister rafiya/
 │   │   ├── full cake.png
 │   │   ├── piece cake.png
 │   │   ├── flower.png
-│   │   └── rafiya goggle.jpeg
+│   │   └── rafiyagoggle.jpeg
 │   ├── audio/
-│   │   └── Gehra Hua.mp3
+│   │   └── GehraHua.mp3
 │   └── fonts/
 └── README.md
 ```
@@ -47,4 +47,4 @@ sister rafiya/
 
 ## Adding Rafiya's Photos
 
-Replace `assets/images/rafiya goggle.jpeg` with another photo of Rafiya (keep the same filename, or update the `src` in `index.html`).
+Replace `assets/images/rafiyagoggle.jpeg` with another photo of Rafiya (keep the same filename, or update the `src` in `index.html`).

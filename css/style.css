@@ -1706,10 +1706,6 @@ button:focus-visible {
   box-shadow: 0 0 0 5px rgba(224,122,154,0.12);
   animation: shake 0.35s ease;
 }
-.gate-hint {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-}
 .gate-error {
   min-height: 1.2em;
   font-size: 0.9rem;

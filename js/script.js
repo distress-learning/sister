@@ -309,6 +309,11 @@
       updateBlowBtn();
       if (candlesOut >= candles.length) {
         updateInstruction('All candles out! Swipe down across the cake to cut it. \u2193');
+        if (guide) guide.classList.add('show');
+        if (scene) {
+          scene.classList.add('cake-swipe-active');
+          scene.style.touchAction = 'none';
+        }
       }
     }
 
@@ -346,12 +351,7 @@
       });
     }
 
-    if (guide) guide.classList.add('show');
-    if (scene) {
-      scene.classList.add('cake-swipe-active');
-      scene.style.touchAction = 'none';
-    }
-    updateInstruction('Swipe down across the cake to cut it! \u2193');
+    updateInstruction('Tap the candles or the button to blow them out! \uD83D\uDCA8');
 
     function localPoint(e) {
       const r = scene.getBoundingClientRect();
@@ -361,11 +361,13 @@
     function clearTrail() { if (trailPath) trailPath.setAttribute('d', ''); }
 
     function onPointerDown(e) {
-      if (cutComplete || pointerId !== null) return;
+      if (cutComplete || candlesOut < candles.length || pointerId !== null) return;
       if (e.target.closest('.candle')) return;
       const p = localPoint(e);
       swipeActive = true; pointerId = e.pointerId; startPt = p;
-      if (scene.setPointerCapture) scene.setPointerCapture(e.pointerId);
+      if (scene.setPointerCapture) {
+        try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       clearTrail();
       if (trailPath) { const pt = toPct(p); trailPath.setAttribute('d', 'M ' + pt.x.toFixed(2) + ' ' + pt.y.toFixed(2)); }
       e.preventDefault();
@@ -406,8 +408,7 @@
     }
 
     function performCut() {
-      if (cutComplete) return;
-      candles.forEach(blowCandle);
+      if (cutComplete || candlesOut < candles.length) return;
       cutComplete = true;
       swipeActive = false; pointerId = null; startPt = null;
       if (scene) {
