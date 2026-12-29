@@ -35,12 +35,14 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--text);
   background:
@@ -49,7 +51,7 @@ body {
     radial-gradient(ellipse 75% 55% at 80% 88%, rgba(255, 214, 186, 0.75) 0%, transparent 65%),
     radial-gradient(ellipse 70% 55% at 15% 85%, rgba(232, 207, 165, 0.50) 0%, transparent 65%),
     linear-gradient(160deg, #FFF8EE 0%, #fdf1f7 45%, #f7f0fd 100%);
-  background-attachment: fixed;
+  background-attachment: scroll;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -168,14 +170,17 @@ button:focus-visible {
   z-index: 3;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .stage {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   display: none;
-  align-items: center;
+  align-items: flex-start;
+  align-items: safe center;
   justify-content: center;
   padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 40px);
   opacity: 0;
@@ -192,7 +197,7 @@ button:focus-visible {
   z-index: 2;
   width: 100%;
   max-width: 960px;
-  margin: 0 auto;
+  margin: auto;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -775,23 +780,27 @@ button:focus-visible {
 
 .cake-candles {
   position: absolute;
-  top: 9%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(12px, 3vw, 22px);
+  inset: 0;
   z-index: 4;
   pointer-events: none;
 }
 
 .candle {
-  position: relative;
+  position: absolute;
+  left: var(--cx, 50%);
+  top: var(--cy, 43%);
+  transform: translate(-50%, -100%) rotate(var(--rot, 0deg));
+  transform-origin: center bottom;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
+
+.candle:nth-child(1) { --cx: 35%; --cy: 47.5%; --rot: -14deg; }
+.candle:nth-child(2) { --cx: 42.5%; --cy: 42.5%; --rot: -7deg; }
+.candle:nth-child(3) { --cx: 50%; --cy: 41%; --rot: 0deg; }
+.candle:nth-child(4) { --cx: 57.5%; --cy: 42.5%; --rot: 7deg; }
+.candle:nth-child(5) { --cx: 65%; --cy: 47.5%; --rot: 14deg; }
 
 .candle-stick {
   width: 8px;
@@ -875,6 +884,16 @@ button:focus-visible {
   top: 8%;
   width: 64%;
   height: 76%;
+}
+
+.cut-guide-hand {
+  position: absolute;
+  left: 50%;
+  top: 2%;
+  font-size: 1.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(122, 84, 150, 0.35));
+  animation: swipeDownCue 1.8s ease-in-out infinite;
 }
 
 .cut-guide-line-wrap svg {
@@ -1515,7 +1534,11 @@ button:focus-visible {
    ========================================== */
 @media (max-width: 760px) {
   .stage {
-    padding: 22px 14px 32px;
+    padding:
+      calc(18px + env(safe-area-inset-top, 0px))
+      calc(14px + env(safe-area-inset-right, 0px))
+      calc(26px + env(safe-area-inset-bottom, 0px))
+      calc(14px + env(safe-area-inset-left, 0px));
   }
 
   .welcome-inner {
@@ -1929,7 +1952,7 @@ body.lights-on .vignette { opacity: 0.35; }
 }
 .photo-img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   display: block;
 }
@@ -1938,6 +1961,43 @@ body.lights-on .vignette { opacity: 0.35; }
   font-size: clamp(1.3rem, 3vw, 1.7rem);
   color: var(--purple-deep);
   margin-top: 12px;
+}
+
+/* Flower stage */
+.stage-flower .flower-inner { max-width: 720px; }
+.flower-card {
+  position: relative;
+  width: min(360px, 78vw);
+  padding: 18px;
+  margin: 10px auto 0;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,248,238,0.95));
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow: var(--shadow), var(--shadow-glow);
+}
+.flower-glow {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,214,186,0.55), rgba(248,215,232,0.2) 55%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.flower-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  filter: drop-shadow(0 16px 26px rgba(122,84,150,0.2));
+  animation: pieceFloat 3.6s ease-in-out infinite;
+}
+.flower-caption {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+  color: var(--purple-deep);
+  margin-top: 10px;
 }
 
 /* Letter stage as a normal page */
@@ -1968,8 +2028,62 @@ body.lights-on .ambient-stars .star-gold {
 
 /* Small screens tweaks */
 @media (max-width: 520px) {
-  .gate-input { font-size: 1.1rem; padding: 14px 14px; }
-  .switch-plate { width: 82px; height: 136px; }
-  .switch-toggle { width: 42px; height: 74px; }
-  .photo-frame { padding: 10px 10px 12px; }
+  .eyebrow { gap: 8px; }
+  .eyebrow-line { width: 22px; }
+  .eyebrow-text { font-size: 0.68rem; letter-spacing: 0.17em; }
+  .section-title { font-size: 1.8rem; }
+  .stage-sub { font-size: 0.92rem; }
+  .stage-inner { gap: 10px; }
+
+  .btn-primary,
+  .action-btn {
+    min-height: 46px;
+    padding: 12px 22px;
+    font-size: 0.94rem;
+    max-width: 100%;
+  }
+
+  .gate-inner { padding: 22px 18px; border-radius: 24px; gap: 10px; }
+  .gate-icon { width: 72px; height: 72px; font-size: 2.1rem; }
+  .gate-title { font-size: 1.85rem; }
+  .gate-input { font-size: 1.1rem; padding: 14px 12px; letter-spacing: 0.12em; }
+
+  .cake-instruction { font-size: 1.18rem; min-height: 28px; }
+  .cake-scene { width: min(300px, 88vw); height: min(300px, 88vw); }
+  .candle-stick { width: 7px; height: 30px; }
+  .candle-flame { width: 13px; height: 21px; }
+  .cut-guide-hand { font-size: 1.3rem; }
+  .cut-guide-text { font-size: 0.72rem; padding: 6px 10px; }
+
+  .piece-card,
+  .flower-card { width: min(320px, 88vw); padding: 14px; }
+  .piece-caption,
+  .flower-caption { font-size: 1.35rem; }
+
+  .photo-title-script { font-size: clamp(2.1rem, 10vw, 3rem); }
+  .photo-title-name { font-size: clamp(1.7rem, 8vw, 2.4rem); }
+  .photo-frame { width: min(360px, 90vw); padding: 10px 10px 12px; }
+  .photo-caption { font-size: 1.25rem; }
+
+  .letter-card { padding: 20px 16px; }
+  .letter-heading { font-size: 1.35rem; margin-bottom: 12px; }
+  .letter-body { font-size: 1.15rem; line-height: 1.6; }
+  .letter-para { margin-bottom: 10px; }
+  .letter-signature { font-size: 1.8rem; }
+}
+
+@media (max-width: 360px) {
+  .stage { padding-left: 10px; padding-right: 10px; }
+  .cake-scene { width: min(270px, 90vw); height: min(270px, 90vw); }
+  .gate-input { font-size: 1rem; }
+  .cut-guide-text { font-size: 0.66rem; white-space: normal; text-align: center; }
+}
+
+@media (hover: none) {
+  .btn-primary:hover,
+  .action-btn:hover,
+  .photo-frame:hover {
+    transform: none;
+    filter: none;
+  }
 }

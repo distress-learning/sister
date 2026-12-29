@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF8EE">
   <title>Happy Birthday Rafiya</title>
   <meta name="description" content="A birthday surprise for Rafiya.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +23,7 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <audio id="bg-music" loop preload="auto" playsinline>
-    <source src="assets/audio/birthday-music.mp3" type="audio/mpeg">
+    <source src="assets/audio/Gehra%20Hua.mp3" type="audio/mpeg">
   </audio>
 
   <main id="app" class="app">
@@ -34,7 +37,7 @@
         <form class="gate-form" id="gate-form" novalidate>
           <label class="gate-label" for="birthdate-input">Birthdate</label>
           <input class="gate-input" id="birthdate-input" type="text" inputmode="numeric" autocomplete="off" placeholder="DD-MM-YYYY" maxlength="10" aria-describedby="gate-hint gate-error">
-          <p class="gate-hint" id="gate-hint">Hint: 01-01-2000</p>
+          <p class="gate-hint" id="gate-hint">Hint: 29-12-2012</p>
           <p class="gate-error" id="gate-error" role="status" aria-live="polite"></p>
           <button type="submit" class="btn-primary" id="gate-btn">
             <span class="btn-text">Open Surprise &#10024;</span>
@@ -74,7 +77,7 @@
       <div class="stage-inner cake-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Make a sweet wish</span><span class="eyebrow-line"></span></p>
         <h2 class="section-title" id="cake-title"><span class="script-word">A cake</span> for you</h2>
-        <p class="cake-instruction" id="cake-instruction">Tap the button to blow out the candles! &#128168;</p>
+        <p class="cake-instruction" id="cake-instruction">Swipe down across the cake to cut it! &#8595;</p>
         <div class="cake-layout" id="cake-layout">
           <div class="cake-scene" id="cake-scene">
             <div class="cake-glow" aria-hidden="true"></div>
@@ -88,12 +91,13 @@
                 <span class="candle"><span class="candle-flame"><span class="flame-core"></span></span><span class="candle-stick"></span><span class="candle-smoke"></span></span>
               </div>
             </div>
-            <div class="cut-guide" id="cut-guide" aria-hidden="true">
+            <div class="cut-guide show" id="cut-guide" aria-hidden="true">
               <div class="cut-guide-line-wrap">
                 <svg viewBox="0 0 300 300" preserveAspectRatio="none">
                   <path class="cut-guide-glow" d="M 150 30 L 150 275"></path>
                   <path class="cut-guide-line" d="M 150 30 L 150 275"></path>
                 </svg>
+                <span class="cut-guide-hand" aria-hidden="true">&#128070;</span>
               </div>
               <p class="cut-guide-text" id="cut-guide-text">Swipe down to cut the cake &#8595;</p>
             </div>
@@ -105,12 +109,6 @@
 
         <button class="action-btn" id="blow-btn" type="button"><span class="action-btn-icon">&#128168;</span> Blow the Candles</button>
         <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
-        <div class="stage-nav">
-          <button type="button" class="btn-primary surprise-nav-btn hidden" id="cake-next-btn" data-next="4">
-            <span class="btn-text">Next Surprise &#10024;</span>
-            <span class="btn-shine" aria-hidden="true"></span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -144,12 +142,32 @@
         </h2>
         <div class="photo-frame">
           <div class="photo-frame-inner">
-            <img src="assets/images/rafiya-photo-placeholder.svg" alt="A special photo for Rafiya" class="photo-img" id="photo-img">
+            <img src="assets/images/rafiya%20goggle.jpeg" alt="Rafiya wearing goggles" class="photo-img" id="photo-img">
           </div>
           <p class="photo-caption">My favorite little sister, today and always. &#128150;</p>
         </div>
         <div class="stage-nav">
           <button type="button" class="btn-primary surprise-nav-btn" id="photo-next-btn" data-next="6">
+            <span class="btn-text">Next Surprise &#10024;</span>
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 6: Flower -->
+    <section class="stage stage-flower" id="stage-flower" data-stage="6" aria-labelledby="flower-title" aria-hidden="true" hidden>
+      <div class="stage-inner flower-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A little something for you</span><span class="eyebrow-line"></span></p>
+        <h2 class="section-title" id="flower-title"><span class="script-word">Flowers</span> for you</h2>
+        <p class="stage-sub">Just like you, Rafiya — bright, beautiful, and one of a kind. &#127800;</p>
+        <div class="flower-card">
+          <div class="flower-glow" aria-hidden="true"></div>
+          <img src="assets/images/flower.png" alt="A beautiful flower for Rafiya" class="flower-img" id="flower-img">
+        </div>
+        <p class="flower-caption">May your days always bloom with joy. &#127807;</p>
+        <div class="stage-nav">
+          <button type="button" class="btn-primary surprise-nav-btn" id="flower-next-btn" data-next="7">
             <span class="btn-text">One Last Surprise &#10024;</span>
             <span class="btn-shine" aria-hidden="true"></span>
           </button>
@@ -157,29 +175,42 @@
       </div>
     </section>
 
-    <!-- Stage 6: Handwritten letter -->
-    <section class="stage stage-letter" id="stage-6" data-stage="6" aria-labelledby="letter-title" aria-hidden="true" hidden>
+    <!-- Stage 7: Letter -->
+    <section class="stage stage-letter" id="stage-7" data-stage="7" aria-labelledby="letter-title" aria-hidden="true" hidden>
       <div class="stage-inner letter-stage-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">From your elder brother</span><span class="eyebrow-line"></span></p>
-        <h2 class="section-title" id="letter-title"><span class="script-word">A handwritten</span> letter</h2>
+        <h2 class="section-title" id="letter-title"><span class="script-word">A letter</span> for you</h2>
         <p class="stage-sub">A few words from my heart to yours.</p>
 
         <div class="letter-wrap show" id="letter-wrap" aria-live="polite">
           <div class="letter-card" id="letter-card">
             <div class="letter-paper-decor" aria-hidden="true"></div>
             <div class="letter-top-glow" aria-hidden="true">&#10084;</div>
-            <p class="letter-heading" id="letter-heading">My Dear Little Sister Rafiya, &#10084;&#65039;</p>
+            <p class="letter-heading" id="letter-heading"><strong>HAPPY BIRTHDAY, RAFIYA! &#10084;&#65039;&#127874;</strong></p>
             <div class="letter-body" id="letter-body">
-              <p class="letter-para">Happy Birthday!</p>
-              <p class="letter-para">I may not always say it, but I feel lucky to have you as my younger sister. You bring happiness, laughter and a little bit of mischief into our family.</p>
-              <p class="letter-para">We may tease each other, argue over silly things and sometimes annoy each other, but no matter what, you will always have a special place in my heart.</p>
-              <p class="letter-para">Always keep smiling, believe in yourself and never stop chasing your dreams. I hope you achieve everything you wish for and become the amazing person you are meant to be.</p>
-              <p class="letter-para">May Allah bless you with good health, happiness, success and endless blessings. May He protect you, guide you and fulfil all your beautiful duas.</p>
-              <p class="letter-para">Remember, your elder brother will always be there to support you, encourage you and annoy you whenever necessary!</p>
-              <p class="letter-para">Stay happy, stay blessed and keep shining, my little sister.</p>
+              <p class="letter-para">Dear Rafiya,</p>
+              <p class="letter-para">Today is your special day!</p>
+              <p class="letter-para">I wish you all the happiness in the world.</p>
+              <p class="letter-para">May Allah bless you with a beautiful life.</p>
+              <p class="letter-para">May He always keep you healthy and safe.</p>
+              <p class="letter-para">May your days be filled with smiles and laughter.</p>
+              <p class="letter-para">Never lose your beautiful smile.</p>
+              <p class="letter-para">Keep believing in yourself.</p>
+              <p class="letter-para">Always follow your dreams.</p>
+              <p class="letter-para">May you achieve everything you wish for.</p>
+              <p class="letter-para">May Allah protect you from every difficulty.</p>
+              <p class="letter-para">I pray that you always stay happy and successful.</p>
+              <p class="letter-para">You are not just my sister, you are a special part of my life.</p>
+              <p class="letter-para">I'm truly blessed to have you as my sister.</p>
+              <p class="letter-para">No matter how much we fight, you will always be special to me.</p>
+              <p class="letter-para">Keep shining and making everyone proud.</p>
+              <p class="letter-para">Enjoy your special day to the fullest.</p>
+              <p class="letter-para">May this year bring you countless beautiful memories.</p>
+              <p class="letter-para">May all your duas be accepted.</p>
+              <p class="letter-para"><strong>Once again, HAPPY BIRTHDAY, my dear sister! &#10084;&#65039;</strong></p>
             </div>
-            <p class="letter-signoff">With lots of love and duas,</p>
-            <p class="letter-signature">Your Brother &#10084;&#65039;</p>
+            <p class="letter-signoff">With lots of love,</p>
+            <p class="letter-signature"><strong>Your Brother &#10084;&#65039;</strong></p>
             <p class="letter-final-heart" aria-hidden="true">&#10084;</p>
           </div>
         </div>

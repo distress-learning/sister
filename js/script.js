@@ -4,7 +4,7 @@
 
   const CONFIG = {
     name: 'Rafiya',
-    birthdate: '01-01-2000'
+    birthdate: '29-12-2012'
   };
 
   const byId = (id) => document.getElementById(id);
@@ -33,7 +33,7 @@
 
     if (n === 2) initLights();
     if (n === 3) initCake();
-    if (n === 6) initLetter();
+    if (n === 7) initLetter();
   }
 
   function spawnHearts(btn) {
@@ -200,7 +200,7 @@
         startMusic();
         setTimeout(() => showStage(2), 260);
       } else {
-        if (error) error.textContent = 'Oops, try the birthdate: 01-01-2000';
+        if (error) error.textContent = 'Oops, try the birthdate: 29-12-2012';
         input.classList.add('input-error');
         input.focus();
       }
@@ -281,7 +281,6 @@
     const candles = Array.from(document.querySelectorAll('#cake-candles .candle'));
     const guide = byId('cut-guide');
     const trailPath = byId('swipe-trail-path');
-    const cakeNextBtn = byId('cake-next-btn');
     let candlesOut = 0;
     let cutComplete = false;
     let swipeActive = false;
@@ -294,10 +293,10 @@
 
     function updateBlowBtn() {
       if (!blowBtn || cutComplete) return;
-      if (candlesOut >= candles.length) {
-        blowBtn.innerHTML = '<span class="action-btn-icon">\uD83D\uDD2A</span> Cut the Cake';
+      const left = candles.length - candlesOut;
+      if (left <= 0) {
+        blowBtn.classList.add('hidden');
       } else {
-        const left = candles.length - candlesOut;
         blowBtn.innerHTML = '<span class="action-btn-icon">\uD83D\uDCA8</span> Blow the Candles (' + left + ')';
       }
     }
@@ -309,12 +308,7 @@
       candlesOut++;
       updateBlowBtn();
       if (candlesOut >= candles.length) {
-        updateInstruction('All candles out! Now swipe down or tap the button to cut your cake.');
-        if (guide) guide.classList.add('show');
-        if (scene) {
-          scene.classList.add('cake-swipe-active');
-          scene.style.touchAction = 'none';
-        }
+        updateInstruction('All candles out! Swipe down across the cake to cut it. \u2193');
       }
     }
 
@@ -347,13 +341,17 @@
       updateBlowBtn();
       blowBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (cutComplete) return;
-        if (candlesOut < candles.length) blowAll();
-        else performCut();
+        if (cutComplete || candlesOut >= candles.length) return;
+        blowAll();
       });
     }
 
-    updateInstruction('Tap the candles or the button to blow them out!');
+    if (guide) guide.classList.add('show');
+    if (scene) {
+      scene.classList.add('cake-swipe-active');
+      scene.style.touchAction = 'none';
+    }
+    updateInstruction('Swipe down across the cake to cut it! \u2193');
 
     function localPoint(e) {
       const r = scene.getBoundingClientRect();
@@ -363,7 +361,7 @@
     function clearTrail() { if (trailPath) trailPath.setAttribute('d', ''); }
 
     function onPointerDown(e) {
-      if (cutComplete || candlesOut < candles.length || pointerId !== null) return;
+      if (cutComplete || pointerId !== null) return;
       if (e.target.closest('.candle')) return;
       const p = localPoint(e);
       swipeActive = true; pointerId = e.pointerId; startPt = p;
@@ -392,7 +390,7 @@
       const dist = Math.sqrt(dx * dx + dy * dy);
       const minDist = Math.min(start.w, start.h) * 0.18;
       if (dist >= minDist && dy > start.h * 0.14) performCut();
-      else { updateInstruction('Swipe down across the cake to cut it!'); clearTrail(); }
+      else { updateInstruction('Swipe down across the cake to cut it! \u2193'); clearTrail(); }
       e.preventDefault();
     }
     function onPointerCancel(e) {
@@ -408,7 +406,8 @@
     }
 
     function performCut() {
-      if (cutComplete || candlesOut < candles.length) return;
+      if (cutComplete) return;
+      candles.forEach(blowCandle);
       cutComplete = true;
       swipeActive = false; pointerId = null; startPt = null;
       if (scene) {
@@ -422,11 +421,7 @@
       clearTrail();
       updateInstruction('Cake cut! Here comes your slice...');
       burstConfetti(byId('confetti-layer'), { count: 80 });
-      if (cakeNextBtn) {
-        cakeNextBtn.classList.remove('hidden');
-        cakeNextBtn.disabled = false;
-        cakeNextBtn.classList.add('ready-pulse');
-      }
+      setTimeout(() => showStage(4), 1800);
     }
   }
 
@@ -449,14 +444,15 @@
     if (signoff) items.push(signoff);
     if (signature) items.push(signature);
 
+    const step = items.length > 12 ? 240 : 450;
     items.forEach((el, i) => {
-      setTimeout(() => el.classList.add('show'), 250 + i * 450);
+      setTimeout(() => el.classList.add('show'), 250 + i * step);
     });
     if (heart) {
       setTimeout(() => {
         heart.style.display = 'block';
         heart.classList.add('show');
-      }, 350 + items.length * 450);
+      }, 350 + items.length * step);
     }
 
     if (petalLayer && !petalLayer.dataset.spawned) {
@@ -482,10 +478,14 @@
      INIT
      ========================================== */
   function init() {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const input = byId('birthdate-input');
+    if (input) input.value = '';
     initAmbient();
     wireNavButtons();
     initGate();
     showStage(1);
+    window.scrollTo(0, 0);
   }
 
   if (document.readyState === 'loading') {
