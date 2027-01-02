@@ -1,13 +1,12 @@
-# Happy Birthday Rafiya 💖
+# Happy Birthday Mahin ✨
 
-A standalone birthday-surprise website made for Rafiya by her elder brother. This project is completely independent of the original `birthday-surprise` website.
+A standalone birthday-surprise website made for Mahin by her elder brother, styled with a dark "Midnight Aurora" theme — aurora waves, neon glow, shooting stars, and a cursor spark trail.
 
 ## Preview
 
 Open `index.html` directly in any modern browser, or serve this folder locally:
 
 ```bash
-cd "sister rafiya"
 python -m http.server 8000
 ```
 
@@ -16,7 +15,6 @@ Then visit `http://localhost:8000`.
 ## Structure
 
 ```
-sister rafiya/
 ├── index.html
 ├── css/
 │   ├── style.css
@@ -25,26 +23,29 @@ sister rafiya/
 │   └── script.js
 ├── assets/
 │   ├── images/
-│   │   ├── full cake.png
-│   │   ├── piece cake.png
-│   │   ├── flower.png
-│   │   └── rafiyagoggle.jpeg
-│   ├── audio/
-│   │   └── GehraHua.mp3
-│   └── fonts/
+│   │   ├── full cake.webp
+│   │   ├── piece cake.webp
+│   │   └── flower.webp
+│   └── audio/
+│       └── NAACH.mp3
 └── README.md
 ```
 
 ## Experience
 
-1. Birthdate gate (`29-12-2012`) with **Gehra Hua** playing in the background
+1. Birthdate gate (`01-01-2000`) with **Naach** playing in the background
 2. Turn on the lights switch
-3. Cake stage with candles aligned around the cake and a swipe-down cut animation that automatically opens the next page
-4. A slice of cake
-5. Photo page with Rafiya's goggle photo
-6. Flower page
-7. Birthday letter from her brother
+3. Balloons stage — pop each balloon to reveal the letters of her name
+4. Cake stage with candles around the cake and a swipe-down cut animation
+5. A slice of cake
+6. Happy Birthday Mahin celebration card
+7. Flower page
+8. Birthday letter from her brother
 
-## Adding Rafiya's Photos
+## Special effects
 
-Replace `assets/images/rafiyagoggle.jpeg` with another photo of Rafiya (keep the same filename, or update the `src` in `index.html`).
+- Animated aurora blobs behind a deep midnight sky
+- Twinkling stars, floating sparkles and shooting stars
+- Cursor glow with a glowing spark trail and click ripples
+- 3D tilt on cards when hovered
+- Neon confetti bursts, candle smoke, and shimmering gradient text

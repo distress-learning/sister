@@ -1,11 +1,14 @@
-﻿/* Rafiya Birthday Surprise - scripted flow */
+﻿/* Mahin Birthday Surprise - scripted flow (Midnight Aurora) */
 (function () {
   'use strict';
 
   const CONFIG = {
-    name: 'Rafiya',
-    birthdate: '29-12-2012'
+    name: 'Mahin',
+    birthdate: '01-01-2000'
   };
+
+  const PALETTE = ['#22d3ee', '#8b5cf6', '#f472b6', '#ffd58a', '#7df9ff', '#c4b5fd'];
+  const TRAIL_COLORS = ['#7df9ff', '#c4b5fd', '#ff8fe0', '#ffd58a'];
 
   const byId = (id) => document.getElementById(id);
   const stages = Array.from(document.querySelectorAll('.stage'));
@@ -13,6 +16,8 @@
   let musicStarted = false;
 
   const bgMusic = byId('bg-music');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touchOnly = window.matchMedia && window.matchMedia('(hover: none)').matches;
 
   function showStage(n) {
     if (n < 1 || n > stages.length) return;
@@ -24,21 +29,25 @@
       s.style.display = on ? 'flex' : 'none';
       s.setAttribute('aria-hidden', on ? 'false' : 'true');
     });
-    document.body.classList.toggle('lights-off', n === 2 && !document.body.classList.contains('lights-on'));
-    if (n !== 2) {
+    if (n === 2) {
+      const day = document.body.classList.contains('day-theme');
+      document.body.classList.toggle('lights-off', !day && !document.body.classList.contains('lights-on'));
+      if (day) document.body.classList.add('lights-on');
+    } else {
       document.body.classList.remove('lights-off');
       document.body.classList.remove('lights-on');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (n === 2) initLights();
-    if (n === 3) initCake();
-    if (n === 7) initLetter();
+    if (n === 3) initBalloons();
+    if (n === 4) initCake();
+    if (n === 8) initLetter();
   }
 
   function spawnHearts(btn) {
     if (!btn) return;
-    const chars = ['\u2665', '\u2726', '\u2661', '\u2734'];
+    const chars = ['\u2726', '\u2665', '\u2727', '\u2661'];
     for (let i = 0; i < 7; i++) {
       const h = document.createElement('span');
       h.className = 'btn-heart-pop';
@@ -47,7 +56,7 @@
       h.style.top = (40 + Math.random() * 20) + '%';
       h.style.setProperty('--hx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
       h.style.setProperty('--hy', (-20 - Math.random() * 60).toFixed(0) + 'px');
-      h.style.color = ['#d98bb3', '#b48ad8', '#e8cfa5', '#f0ac8d'][i % 4];
+      h.style.color = PALETTE[i % PALETTE.length];
       btn.appendChild(h);
       setTimeout(() => h.remove(), 950);
     }
@@ -72,8 +81,12 @@
     });
   }
 
+  let unlocked = false;
+  let musicStarting = false;
+
   async function startMusic() {
-    if (!bgMusic || musicStarted) return;
+    if (!bgMusic || musicStarted || musicStarting) return;
+    musicStarting = true;
     try {
       bgMusic.volume = 0.32;
       bgMusic.loop = true;
@@ -81,6 +94,8 @@
       musicStarted = true;
     } catch (err) {
       musicStarted = false;
+    } finally {
+      musicStarting = false;
     }
   }
 
@@ -91,7 +106,7 @@
     const isSmall = window.innerWidth < 700;
 
     if (stars) {
-      for (let i = 0; i < (isSmall ? 28 : 50); i++) {
+      for (let i = 0; i < (isSmall ? 30 : 60); i++) {
         const s = document.createElement('span');
         s.className = 'star ' + (i % 3 === 0 ? 'star-gold' : i % 3 === 1 ? 'star-pink' : 'star-lilac');
         s.style.left = Math.random() * 100 + '%';
@@ -106,7 +121,7 @@
     }
 
     if (hearts) {
-      const chars = ['\u2665', '\u2661', '\u2764', '\u2661'];
+      const chars = ['\u2726', '\u2665', '\u2727', '\u2661'];
       for (let i = 0; i < (isSmall ? 8 : 14); i++) {
         const h = document.createElement('span');
         h.className = 'floating-heart ' + (i % 3 === 0 ? 'heart-gold' : i % 3 === 1 ? 'heart-lilac' : 'heart-pink');
@@ -121,7 +136,7 @@
     }
 
     if (sparkles) {
-      for (let i = 0; i < (isSmall ? 8 : 14); i++) {
+      for (let i = 0; i < (isSmall ? 8 : 16); i++) {
         const sp = document.createElement('span');
         sp.className = 'ambient-sparkle';
         sp.style.left = Math.random() * 100 + '%';
@@ -133,11 +148,106 @@
     }
   }
 
+  /* ==========================================
+     SPECIAL EFFECTS: shooting stars, cursor glow,
+     spark trail, click ripples, card tilt
+     ========================================== */
+  function spawnShootingStar() {
+    const layer = byId('shooting-stars');
+    if (!layer) return;
+    const star = document.createElement('span');
+    star.className = 'shooting-star';
+    star.style.top = (Math.random() * 45) + '%';
+    star.style.left = (35 + Math.random() * 75) + '%';
+    star.style.setProperty('--shoot-duration', (1.2 + Math.random() * 0.9).toFixed(2) + 's');
+    layer.appendChild(star);
+    setTimeout(() => star.remove(), 2600);
+  }
+
+  function initShootingStars() {
+    if (reducedMotion) return;
+    spawnShootingStar();
+    setTimeout(spawnShootingStar, 900);
+    const loop = () => {
+      spawnShootingStar();
+      setTimeout(loop, 1800 + Math.random() * 2800);
+    };
+    setTimeout(loop, 2400);
+  }
+
+  function initCursorEffects() {
+    if (touchOnly || reducedMotion) return;
+    const glow = byId('cursor-glow');
+    let lastSpark = 0;
+
+    window.addEventListener('pointermove', (e) => {
+      if (glow) {
+        glow.style.transform = 'translate(' + (e.clientX - 160) + 'px, ' + (e.clientY - 160) + 'px)';
+      }
+      const now = performance.now();
+      if (now - lastSpark < 42) return;
+      lastSpark = now;
+      const spark = document.createElement('span');
+      spark.className = 'cursor-spark';
+      spark.style.left = e.clientX + 'px';
+      spark.style.top = e.clientY + 'px';
+      spark.style.setProperty('--c', TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)]);
+      spark.style.setProperty('--sx', ((Math.random() - 0.5) * 34).toFixed(0) + 'px');
+      spark.style.setProperty('--sy', (-12 - Math.random() * 26).toFixed(0) + 'px');
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 800);
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      const ripple = document.createElement('span');
+      ripple.className = 'click-ripple';
+      ripple.style.left = e.clientX + 'px';
+      ripple.style.top = e.clientY + 'px';
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 760);
+
+      for (let i = 0; i < 6; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'cursor-spark';
+        spark.style.left = e.clientX + 'px';
+        spark.style.top = e.clientY + 'px';
+        spark.style.setProperty('--c', TRAIL_COLORS[i % TRAIL_COLORS.length]);
+        const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.6;
+        const dist = 26 + Math.random() * 32;
+        spark.style.setProperty('--sx', (Math.cos(angle) * dist).toFixed(0) + 'px');
+        spark.style.setProperty('--sy', (Math.sin(angle) * dist).toFixed(0) + 'px');
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 800);
+      }
+    }, { passive: true });
+  }
+
+  function initTilt() {
+    if (touchOnly || reducedMotion) return;
+    const targets = document.querySelectorAll('.gate-inner, .piece-card, .flower-card, .wish-card, .letter-card, .cake-scene');
+    targets.forEach((el) => {
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', (e) => {
+        if (window.matchMedia('(hover: none)').matches) return;
+        if (el.classList.contains('cake-swipe-active')) return;
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', (px * 10).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-py * 8).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--ry', '0deg');
+        el.style.setProperty('--rx', '0deg');
+      });
+    });
+  }
+
   function burstConfetti(container, opts) {
     if (!container) return;
     const o = opts || {};
     const count = o.count || 60;
-    const colors = ['#F8D7E8', '#DCC6F2', '#FFD6BA', '#BFA2DB', '#E8CFA5', '#f7bfd5', '#fff3a8'];
+    const colors = ['#22d3ee', '#8b5cf6', '#f472b6', '#ffd58a', '#7df9ff', '#c4b5fd', '#5eead4'];
     for (let i = 0; i < count; i++) {
       const p = document.createElement('span');
       const kind = i % 3;
@@ -166,7 +276,15 @@
     if (!form || !input) return;
 
     function normalizeDate(v) {
-      return (v || '').trim().replace(/[\/.\s]/g, '-');
+      const raw = (v || '').trim();
+      if (!raw) return '';
+      const parts = raw.split(/[\/.\-\s]+/).filter(Boolean);
+      if (parts.length === 3) {
+        return parts[0].padStart(2, '0') + '-' + parts[1].padStart(2, '0') + '-' + parts[2];
+      }
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length === 8) return digits.slice(0, 2) + '-' + digits.slice(2, 4) + '-' + digits.slice(4);
+      return raw.replace(/[\/.\s]/g, '-');
     }
 
     function formatAsTyped(raw) {
@@ -179,12 +297,11 @@
     }
 
     input.addEventListener('input', () => {
-      const pos = input.selectionStart;
       const before = input.value;
-      input.value = formatAsTyped(before);
-      // best-effort caret: keep at end when auto-formatting
-      if (pos !== null && before === input.value) {
-        input.setSelectionRange(pos, pos);
+      const formatted = formatAsTyped(before);
+      if (formatted !== before) {
+        input.value = formatted;
+        input.setSelectionRange(formatted.length, formatted.length);
       }
       if (error) error.textContent = '';
       input.classList.remove('input-error');
@@ -196,11 +313,12 @@
       if (value === CONFIG.birthdate) {
         if (error) error.textContent = '';
         input.classList.remove('input-error');
+        unlocked = true;
         spawnHearts(btn);
         startMusic();
         setTimeout(() => showStage(2), 260);
       } else {
-        if (error) error.textContent = 'Oops, try the birthdate: 29-12-2012';
+        if (error) error.textContent = 'Oops, try the birthdate: 01-01-2000';
         input.classList.add('input-error');
         input.focus();
       }
@@ -222,7 +340,6 @@
     const label = byId('switch-label');
     if (!sw) return;
 
-    // create white blips
     if (room && !room.dataset.built) {
       room.dataset.built = '1';
       const isSmall = window.innerWidth < 700;
@@ -253,8 +370,10 @@
       if (label) label.textContent = 'ON';
       document.body.classList.remove('lights-off');
       document.body.classList.add('lights-on');
+      document.body.classList.add('day-theme');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', '#eaf6ff');
       if (status) status.textContent = 'The lights are on! \u2728';
-      // little glow burst
       burstConfetti(byId('light-blips'), { count: 30 });
       if (nextBtn) {
         setTimeout(() => {
@@ -267,7 +386,130 @@
   }
 
   /* ==========================================
-     STAGE 3: CAKE
+     STAGE 3: BALLOONS
+     ========================================== */
+  let balloonsDone = false;
+  function initBalloons() {
+    if (balloonsDone) return;
+    balloonsDone = true;
+
+    const field = byId('balloon-field');
+    const slotRow = byId('balloon-letters-row');
+    const confettiLayer = byId('balloon-confetti');
+    const message = byId('balloon-message');
+    const nextBtn = byId('balloon-next-btn');
+    if (!field || !slotRow) return;
+
+    const letters = CONFIG.name.toUpperCase().split('');
+    const spots = [
+      { x: 10, y: 12 },
+      { x: 30, y: 40 },
+      { x: 50, y: 10 },
+      { x: 70, y: 38 },
+      { x: 90, y: 14 }
+    ];
+    const balloonColors = [
+      { color: '#22d3ee', glow: 'rgba(34, 211, 238, 0.55)' },
+      { color: '#8b5cf6', glow: 'rgba(139, 92, 246, 0.6)' },
+      { color: '#f472b6', glow: 'rgba(244, 114, 182, 0.55)' },
+      { color: '#ffd58a', glow: 'rgba(255, 213, 138, 0.55)' },
+      { color: '#5eead4', glow: 'rgba(94, 234, 212, 0.55)' }
+    ];
+
+    const slotEls = letters.map(() => {
+      const slot = document.createElement('span');
+      slot.className = 'slot-letter';
+      slotRow.appendChild(slot);
+      return slot;
+    });
+
+    let popped = 0;
+
+    function popBalloon(balloon, index) {
+      if (balloon.classList.contains('popped')) return;
+      balloon.classList.add('popped');
+
+      const fieldRect = field.getBoundingClientRect();
+      const rect = balloon.getBoundingClientRect();
+      const cx = rect.left - fieldRect.left + rect.width / 2;
+      const cy = rect.top - fieldRect.top + rect.height * 0.45;
+      const letter = letters[index];
+
+      if (confettiLayer) {
+        for (let k = 0; k < 12; k++) {
+          const p = document.createElement('span');
+          p.className = 'pop-particle';
+          const c = PALETTE[(index + k) % PALETTE.length];
+          p.style.left = cx + 'px';
+          p.style.top = cy + 'px';
+          p.style.background = c;
+          p.style.color = c;
+          const angle = (Math.PI * 2 * k) / 12 + Math.random() * 0.5;
+          const dist = 34 + Math.random() * 48;
+          p.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(0) + 'px');
+          p.style.setProperty('--ty', (Math.sin(angle) * dist - 16).toFixed(0) + 'px');
+          confettiLayer.appendChild(p);
+          setTimeout(() => p.remove(), 900);
+        }
+
+        const fly = document.createElement('span');
+        fly.className = 'fly-letter';
+        fly.textContent = letter;
+        fly.style.left = cx + 'px';
+        fly.style.top = cy + 'px';
+        fly.style.transform = 'translate(-50%, -50%)';
+        confettiLayer.appendChild(fly);
+        setTimeout(() => fly.remove(), 1000);
+      }
+
+      const slotIndex = index;
+      setTimeout(() => {
+        slotEls[slotIndex].textContent = letter;
+        slotEls[slotIndex].classList.add('revealed');
+      }, 260);
+
+      popped++;
+      if (popped >= letters.length) {
+        if (message) {
+          message.textContent = "It's " + CONFIG.name + '! \uD83C\uDF89';
+          message.classList.add('show');
+        }
+        if (confettiLayer) burstConfetti(confettiLayer, { count: 70 });
+        if (nextBtn) {
+          setTimeout(() => {
+            nextBtn.classList.remove('hidden');
+            nextBtn.classList.add('ready-pulse');
+            nextBtn.disabled = false;
+          }, 500);
+        }
+      }
+    }
+
+    letters.forEach((letter, i) => {
+      const spot = spots[i % spots.length];
+      const palette = balloonColors[i % balloonColors.length];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'balloon';
+      b.style.setProperty('--x', spot.x + '%');
+      b.style.setProperty('--y', spot.y + '%');
+      b.style.setProperty('--balloon-color', palette.color);
+      b.style.setProperty('--balloon-glow', palette.glow);
+      b.style.setProperty('--float-dur', (4.6 + Math.random() * 2.4).toFixed(2) + 's');
+      b.style.setProperty('--float-delay', (Math.random() * 2).toFixed(2) + 's');
+      b.style.setProperty('--sway', (2 + Math.random() * 3).toFixed(1) + 'deg');
+      b.setAttribute('aria-label', 'Pop balloon ' + (i + 1));
+      b.innerHTML = '<span class="balloon-shape"><span class="balloon-shine"></span></span><span class="balloon-knot"></span><span class="balloon-string"></span>';
+      b.addEventListener('click', (e) => {
+        e.preventDefault();
+        popBalloon(b, i);
+      });
+      field.appendChild(b);
+    });
+  }
+
+  /* ==========================================
+     STAGE 4: CAKE
      ========================================== */
   let cakeDone = false;
   function initCake() {
@@ -362,7 +604,7 @@
 
     function onPointerDown(e) {
       if (cutComplete || candlesOut < candles.length || pointerId !== null) return;
-      if (e.target.closest('.candle')) return;
+      if (e.target.closest('.candle') && candlesOut < candles.length) return;
       const p = localPoint(e);
       swipeActive = true; pointerId = e.pointerId; startPt = p;
       if (scene.setPointerCapture) {
@@ -422,12 +664,12 @@
       clearTrail();
       updateInstruction('Cake cut! Here comes your slice...');
       burstConfetti(byId('confetti-layer'), { count: 80 });
-      setTimeout(() => showStage(4), 1800);
+      setTimeout(() => showStage(5), 1800);
     }
   }
 
   /* ==========================================
-     STAGE 6: LETTER (reveal animation)
+     STAGE 8: LETTER (reveal animation)
      ========================================== */
   let letterDone = false;
   function initLetter() {
@@ -445,7 +687,7 @@
     if (signoff) items.push(signoff);
     if (signature) items.push(signature);
 
-    const step = items.length > 12 ? 240 : 450;
+    const step = reducedMotion ? 30 : (items.length > 12 ? 240 : 450);
     items.forEach((el, i) => {
       setTimeout(() => el.classList.add('show'), 250 + i * step);
     });
@@ -458,7 +700,7 @@
 
     if (petalLayer && !petalLayer.dataset.spawned) {
       petalLayer.dataset.spawned = '1';
-      const chars = ['\u2665', '\u2726', '\u2661', '\u2734'];
+      const chars = ['\u2726', '\u2665', '\u2727', '\u2734'];
       for (let i = 0; i < 14; i++) {
         const h = document.createElement('span');
         h.className = 'floating-heart';
@@ -483,8 +725,14 @@
     const input = byId('birthdate-input');
     if (input) input.value = '';
     initAmbient();
+    initShootingStars();
+    initCursorEffects();
+    initTilt();
     wireNavButtons();
     initGate();
+    window.addEventListener('pointerdown', () => {
+      if (unlocked && !musicStarted) startMusic();
+    }, { passive: true });
     showStage(1);
     window.scrollTo(0, 0);
   }

@@ -3,37 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFF8EE">
-  <title>Happy Birthday Rafiya</title>
-  <meta name="description" content="A birthday surprise for Rafiya.">
+  <meta name="theme-color" content="#070b22">
+  <title>Happy Birthday Mahin</title>
+  <meta name="description" content="A birthday surprise for Mahin.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8C%8C%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob aurora-blob-1"></span>
+    <span class="aurora-blob aurora-blob-2"></span>
+    <span class="aurora-blob aurora-blob-3"></span>
+  </div>
   <div class="ambient ambient-stars" id="ambient-stars" aria-hidden="true"></div>
   <div class="ambient ambient-hearts" id="ambient-hearts" aria-hidden="true"></div>
   <div class="ambient ambient-sparkles" id="ambient-sparkles" aria-hidden="true"></div>
+  <div class="shooting-stars" id="shooting-stars" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
   <audio id="bg-music" loop preload="auto" playsinline>
-    <source src="assets/audio/GehraHua.mp3" type="audio/mpeg">
+    <source src="assets/audio/NAACH.mp3" type="audio/mpeg">
   </audio>
 
   <main id="app" class="app">
     <!-- Stage 1: Birthdate gate -->
     <section class="stage stage-gate active" id="stage-1" data-stage="1" aria-labelledby="gate-title">
       <div class="stage-inner gate-inner">
-        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A little surprise</span><span class="eyebrow-line"></span></p>
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A midnight surprise</span><span class="eyebrow-line"></span></p>
         <div class="gate-icon" aria-hidden="true">&#127874;</div>
         <h1 class="gate-title" id="gate-title">Enter the birthdate</h1>
-        <p class="stage-sub gate-sub">Unlock the surprise made just for Rafiya.</p>
+        <p class="stage-sub gate-sub">Unlock the surprise made just for Mahin.</p>
         <form class="gate-form" id="gate-form" novalidate>
           <label class="gate-label" for="birthdate-input">Birthdate</label>
           <input class="gate-input" id="birthdate-input" type="text" inputmode="numeric" autocomplete="off" placeholder="DD-MM-YYYY" maxlength="10" aria-describedby="gate-error">
@@ -54,7 +61,7 @@
       <div class="stage-inner lights-inner">
         <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span class="eyebrow-text">It's a little dark...</span><span class="eyebrow-line"></span></p>
         <h2 class="section-title lights-title" id="lights-title">Turn on the lights</h2>
-        <p class="stage-sub lights-sub" id="lights-sub">Flip the switch to light up Rafiya's surprise.</p>
+        <p class="stage-sub lights-sub" id="lights-sub">Flip the switch to light up Mahin's surprise.</p>
         <button type="button" class="light-switch" id="light-switch" aria-pressed="false" aria-label="Turn on the lights">
           <span class="switch-plate">
             <span class="switch-toggle"></span>
@@ -71,8 +78,28 @@
       </div>
     </section>
 
-    <!-- Stage 3: Cake -->
-    <section class="stage stage-cake" id="stage-3" data-stage="3" aria-labelledby="cake-title" aria-hidden="true" hidden>
+    <!-- Stage 3: Balloons reveal her name -->
+    <section class="stage stage-balloons" id="stage-3" data-stage="3" aria-labelledby="balloons-title" aria-hidden="true" hidden>
+      <div class="stage-inner balloons-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Pop the balloons</span><span class="eyebrow-line"></span></p>
+        <h2 class="section-title" id="balloons-title"><span class="script-word">Pop</span> the balloons</h2>
+        <p class="stage-sub" id="balloons-sub">Each balloon hides a letter of her name. Tap them all!</p>
+        <div class="balloon-field" id="balloon-field">
+          <div class="balloon-confetti" id="balloon-confetti" aria-hidden="true"></div>
+        </div>
+        <div class="balloon-letters-row" id="balloon-letters-row" aria-hidden="true"></div>
+        <p class="balloon-message" id="balloon-message" aria-live="polite"></p>
+        <div class="stage-nav">
+          <button type="button" class="btn-primary surprise-nav-btn hidden" id="balloon-next-btn" data-next="4">
+            <span class="btn-text">Next Surprise &#10024;</span>
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 4: Cake -->
+    <section class="stage stage-cake" id="stage-4" data-stage="4" aria-labelledby="cake-title" aria-hidden="true" hidden>
       <div class="stage-inner cake-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Make a sweet wish</span><span class="eyebrow-line"></span></p>
         <h2 class="section-title" id="cake-title"><span class="script-word">A cake</span> for you</h2>
@@ -81,7 +108,7 @@
           <div class="cake-scene" id="cake-scene">
             <div class="cake-glow" aria-hidden="true"></div>
             <div class="cake real-cake" id="cake" aria-label="Birthday cake" role="img">
-              <img id="real-cake-img" class="real-cake-img" src="assets/images/full%20cake.png" alt="A beautiful birthday cake">
+              <img id="real-cake-img" class="real-cake-img" src="assets/images/full%20cake.webp" alt="A beautiful birthday cake">
               <div class="cake-candles" id="cake-candles" aria-hidden="true">
                 <span class="candle"><span class="candle-flame"><span class="flame-core"></span></span><span class="candle-stick"></span><span class="candle-smoke"></span></span>
                 <span class="candle"><span class="candle-flame"><span class="flame-core"></span></span><span class="candle-stick"></span><span class="candle-smoke"></span></span>
@@ -111,19 +138,19 @@
       </div>
     </section>
 
-    <!-- Stage 4: Piece of cake -->
-    <section class="stage stage-piece" id="stage-4" data-stage="4" aria-labelledby="piece-title" aria-hidden="true" hidden>
+    <!-- Stage 5: Piece of cake -->
+    <section class="stage stage-piece" id="stage-5" data-stage="5" aria-labelledby="piece-title" aria-hidden="true" hidden>
       <div class="stage-inner piece-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A sweet slice</span><span class="eyebrow-line"></span></p>
         <h2 class="section-title" id="piece-title"><span class="script-word">This piece</span> is for you</h2>
-        <p class="stage-sub">A little slice of happiness, just for Rafiya.</p>
+        <p class="stage-sub">A little slice of happiness, just for Mahin.</p>
         <div class="piece-card">
           <div class="piece-glow" aria-hidden="true"></div>
-          <img src="assets/images/piece%20cake.png" alt="A slice of birthday cake" class="piece-img" id="piece-img">
+          <img src="assets/images/piece%20cake.webp" alt="A slice of birthday cake" class="piece-img" id="piece-img">
         </div>
         <p class="piece-caption">May your year be as sweet as this cake. &#127856;</p>
         <div class="stage-nav">
-          <button type="button" class="btn-primary surprise-nav-btn" id="piece-next-btn" data-next="5">
+          <button type="button" class="btn-primary surprise-nav-btn" id="piece-next-btn" data-next="6">
             <span class="btn-text">Next Surprise &#10024;</span>
             <span class="btn-shine" aria-hidden="true"></span>
           </button>
@@ -131,22 +158,22 @@
       </div>
     </section>
 
-    <!-- Stage 5: Photo + Happy Birthday -->
-    <section class="stage stage-photo" id="stage-5" data-stage="5" aria-labelledby="photo-title" aria-hidden="true" hidden>
+    <!-- Stage 6: Happy Birthday -->
+    <section class="stage stage-photo" id="stage-6" data-stage="6" aria-labelledby="photo-title" aria-hidden="true" hidden>
       <div class="stage-inner photo-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A special moment</span><span class="eyebrow-line"></span></p>
         <h2 class="photo-title" id="photo-title">
           <span class="photo-title-script">Happy Birthday</span>
-          <span class="photo-title-name">Rafiya</span>
+          <span class="photo-title-name">Mahin</span>
         </h2>
-        <div class="photo-frame">
-          <div class="photo-frame-inner">
-            <img src="assets/images/rafiyagoggle.jpeg" alt="Rafiya wearing goggles" class="photo-img" id="photo-img">
-          </div>
+        <div class="wish-card" id="wish-card">
+          <div class="wish-halo" aria-hidden="true"></div>
+          <span class="wish-emoji" aria-hidden="true">&#127881;</span>
+          <p class="wish-line">Today the whole sky celebrates you.</p>
           <p class="photo-caption">My favorite little sister, today and always. &#128150;</p>
         </div>
         <div class="stage-nav">
-          <button type="button" class="btn-primary surprise-nav-btn" id="photo-next-btn" data-next="6">
+          <button type="button" class="btn-primary surprise-nav-btn" id="photo-next-btn" data-next="7">
             <span class="btn-text">Next Surprise &#10024;</span>
             <span class="btn-shine" aria-hidden="true"></span>
           </button>
@@ -154,19 +181,19 @@
       </div>
     </section>
 
-    <!-- Stage 6: Flower -->
-    <section class="stage stage-flower" id="stage-flower" data-stage="6" aria-labelledby="flower-title" aria-hidden="true" hidden>
+    <!-- Stage 7: Flower -->
+    <section class="stage stage-flower" id="stage-flower" data-stage="7" aria-labelledby="flower-title" aria-hidden="true" hidden>
       <div class="stage-inner flower-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">A little something for you</span><span class="eyebrow-line"></span></p>
         <h2 class="section-title" id="flower-title"><span class="script-word">Flowers</span> for you</h2>
-        <p class="stage-sub">Just like you, Rafiya — bright, beautiful, and one of a kind. &#127800;</p>
+        <p class="stage-sub">Just like you, Mahin &mdash; bright, beautiful, and one of a kind. &#127800;</p>
         <div class="flower-card">
           <div class="flower-glow" aria-hidden="true"></div>
-          <img src="assets/images/flower.png" alt="A beautiful flower for Rafiya" class="flower-img" id="flower-img">
+          <img src="assets/images/flower.webp" alt="A beautiful flower for Mahin" class="flower-img" id="flower-img">
         </div>
         <p class="flower-caption">May your days always bloom with joy. &#127807;</p>
         <div class="stage-nav">
-          <button type="button" class="btn-primary surprise-nav-btn" id="flower-next-btn" data-next="7">
+          <button type="button" class="btn-primary surprise-nav-btn" id="flower-next-btn" data-next="8">
             <span class="btn-text">One Last Surprise &#10024;</span>
             <span class="btn-shine" aria-hidden="true"></span>
           </button>
@@ -174,8 +201,8 @@
       </div>
     </section>
 
-    <!-- Stage 7: Letter -->
-    <section class="stage stage-letter" id="stage-7" data-stage="7" aria-labelledby="letter-title" aria-hidden="true" hidden>
+    <!-- Stage 8: Letter -->
+    <section class="stage stage-letter" id="stage-8" data-stage="8" aria-labelledby="letter-title" aria-hidden="true" hidden>
       <div class="stage-inner letter-stage-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">From your elder brother</span><span class="eyebrow-line"></span></p>
         <h2 class="section-title" id="letter-title"><span class="script-word">A letter</span> for you</h2>
@@ -185,9 +212,9 @@
           <div class="letter-card" id="letter-card">
             <div class="letter-paper-decor" aria-hidden="true"></div>
             <div class="letter-top-glow" aria-hidden="true">&#10084;</div>
-            <p class="letter-heading" id="letter-heading"><strong>HAPPY BIRTHDAY, RAFIYA! &#10084;&#65039;&#127874;</strong></p>
+            <p class="letter-heading" id="letter-heading"><strong>HAPPY BIRTHDAY, MAHIN! &#10084;&#65039;&#127874;</strong></p>
             <div class="letter-body" id="letter-body">
-              <p class="letter-para">Dear Rafiya,</p>
+              <p class="letter-para">Dear Mahin,</p>
               <p class="letter-para">Today is your special day!</p>
               <p class="letter-para">I wish you all the happiness in the world.</p>
               <p class="letter-para">May Allah bless you with a beautiful life.</p>

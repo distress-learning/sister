@@ -1,5 +1,5 @@
 /* ==========================================
-   Rafiya Birthday Surprise - Keyframes
+   Mahin Birthday Surprise - Midnight Aurora Keyframes
    ========================================== */
 @keyframes twinkle {
   0% { opacity: 0.25; transform: scale(0.7); }
@@ -42,8 +42,8 @@
 }
 
 @keyframes readyPulse {
-  0%, 100% { box-shadow: 0 14px 32px rgba(178, 120, 190, 0.30), 0 0 0 4px rgba(255, 255, 255, 0.65) inset; }
-  50% { box-shadow: 0 14px 40px rgba(217, 139, 179, 0.50), 0 0 0 4px rgba(255, 255, 255, 0.85) inset, 0 0 28px rgba(232, 207, 165, 0.6); }
+  0%, 100% { box-shadow: 0 12px 34px rgba(79, 70, 229, 0.42), 0 0 46px rgba(34, 211, 238, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 12px 44px rgba(139, 92, 246, 0.65), 0 0 70px rgba(34, 211, 238, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
 }
 
 @keyframes heartPop {
@@ -54,6 +54,11 @@
 @keyframes balloonFloat {
   0%, 100% { transform: translateY(0) translateX(0) rotate(var(--sway, 3deg)); }
   50% { transform: translateY(-26px) translateX(var(--drift, 16px)) rotate(calc(var(--sway, 3deg) * -1)); }
+}
+
+@keyframes balloonFloatCenter {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(var(--sway, 3deg)); }
+  50% { transform: translateX(-50%) translateY(-18px) rotate(calc(var(--sway, 3deg) * -1)); }
 }
 
 @keyframes stringSway {
@@ -116,8 +121,13 @@
 }
 
 @keyframes glowPulse {
-  0% { opacity: 0.6; transform: translate(-50%, -55%) scale(0.92); }
-  100% { opacity: 1; transform: translate(-50%, -55%) scale(1.08); }
+  0% { opacity: 0.6; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes haloPulse {
+  0% { opacity: 0.55; transform: translateX(-50%) scale(0.9); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.12); }
 }
 
 @keyframes letterAppear {
@@ -130,4 +140,64 @@
   18% { opacity: 1; }
   80% { opacity: 1; }
   100% { top: 78%; opacity: 0; }
+}
+
+/* ==========================================
+   MIDNIGHT AURORA EFFECTS
+   ========================================== */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes auroraDrift1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(16vmax, 8vmax) scale(1.12); }
+  100% { transform: translate(-6vmax, 18vmax) scale(0.94); }
+}
+
+@keyframes auroraDrift2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-14vmax, 14vmax) scale(1.16); }
+  100% { transform: translate(10vmax, -8vmax) scale(0.92); }
+}
+
+@keyframes auroraDrift3 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18vmax, -14vmax) scale(1.1); }
+  100% { transform: translate(-12vmax, 6vmax) scale(1.18); }
+}
+
+@keyframes shootStar {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-32deg) scaleX(0.3); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-70vw, 44vh) rotate(-32deg) scaleX(1); }
+}
+
+@keyframes sparkFade {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, -18px))) scale(0.15); }
+}
+
+@keyframes rippleOut {
+  0% { opacity: 0.9; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(5.5); }
+}
+
+@keyframes blipTwinkle {
+  0% { opacity: 0.15; transform: scale(0.8); }
+  100% { opacity: 0.4; transform: scale(1.1); }
+}
+
+@keyframes blipGlow {
+  0% { transform: scale(0.95); filter: brightness(0.95); }
+  100% { transform: scale(1.25); filter: brightness(1.15); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
 }
